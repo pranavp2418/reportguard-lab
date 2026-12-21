@@ -1,0 +1,11 @@
+{
+  "name": "reportguard-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node local.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node --check app.js && node --check engine.js && node --check api/analyze.js"
+  }
+}

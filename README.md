@@ -1,2 +1,4 @@
-# reportguard-lab
-Investment reporting quality control and exception review — synthetic data
+# ReportGuard
+Investment reporting quality-control prototype with six synthetic records, deterministic financial reconciliation rules, duplicate and completeness detection, outlier review, a tiny multinomial naive Bayes issue-routing classifier trained on six illustrative labeled phrases, and a release gate. Users edit the JSON inputs, rerun checks and export an auditable findings or reviewed release package. The classifier only suggests queues: it does not make release decisions or use an external LLM.
+
+Run Node 22+: `npm test`, `npm run build`, `npm run dev`. Vercel POST /api/analyze executes the same engine. Browser storage persists records and review notes. All data are fictional; no employer records or credentials. No regulatory certification or production financial control is implied.

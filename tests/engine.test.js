@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {seed,analyze,classify} from "../engine.js";
+test("seed detects value, sign, missing, duplicate",()=>{const r=analyze({records:seed});for(const code of ["VALUE","RETURN","MISSING","DUPLICATE","FIELD-benchmark"])assert.ok(r.issues.some(x=>x.code===code));assert.equal(r.ready,false)});
+test("clean and tolerances",()=>{const r=analyze({records:[seed[0]]});assert.equal(r.ready,true);assert.equal(r.metrics.clean,1);assert.equal(analyze({records:[{...seed[0],reportValue:1250005}]}).ready,true)});
+test("zero valid and outlier review",()=>{const v={...seed[0],sourceValue:0,reportValue:0,sourceReturn:15,reportReturn:15,benchmark:0};const r=analyze({records:[v]});assert.equal(r.metrics.blockers,0);assert.equal(r.metrics.review,1)});
+test("validation and text classifier",()=>{assert.throws(()=>analyze({records:[]}),/Provide/);assert.throws(()=>analyze({records:[seed[0]],valueTolerance:-1}),/Invalid/);assert.equal(classify("market value balance mismatch"),"valuation");assert.equal(classify("missing source reference"),"completeness")});

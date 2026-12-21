@@ -1,0 +1,6 @@
+import http from "node:http";import {readFile} from "node:fs/promises";import {resolve,extname} from "node:path";import {analyze} from "./engine.js";
+const root=process.cwd();const types={".html":"text/html;charset=utf-8",".js":"text/javascript;charset=utf-8",".css":"text/css;charset=utf-8",".json":"application/json"};
+const server=http.createServer(async(req,res)=>{
+ if(req.url==="/api/analyze"){if(req.method!=="POST"){res.writeHead(405,{"content-type":"application/json"});res.end('{"error":"POST required"}');return}try{let body="";for await(const c of req){body+=c;if(body.length>180000)throw Error("Oversized payload")};const out=analyze(JSON.parse(body));res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify(out));}catch(e){res.writeHead(400,{"content-type":"application/json"});res.end(JSON.stringify({error:e.message}));}return}
+ try{const path=new URL(req.url,"http://local").pathname;const rel=path==="/"?"/index.html":path;const file=resolve(root,"."+rel);if(!file.startsWith(root+"/"))throw Error();const content=await readFile(file);res.writeHead(200,{"content-type":types[extname(file)]||"text/plain"});res.end(content)}catch{res.writeHead(404);res.end("Not found")}
+});server.listen(Number(process.env.PORT||4173),"127.0.0.1",()=>console.log("Ready "+server.address().port));

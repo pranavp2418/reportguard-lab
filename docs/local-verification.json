@@ -1,0 +1,12 @@
+{
+  "project": "reportguard-lab",
+  "HTTP": "200 x15, 405 GET, 400 malformed JSON",
+  "median_ms": 0.68,
+  "max_ms": 2.86,
+  "metrics": {
+    "records": 1,
+    "blockers": 0,
+    "review": 0,
+    "clean": 1
+  }
+}
